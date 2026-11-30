@@ -32,13 +32,13 @@ Staged development plan for mlpipe. Estimated total: about 103 hours.
 - [x] Set up the repo layout and a single binary with `api`, `relay`, and `worker` subcommands
 - [x] Add config loading and structured logging with correlation-ID fields
 - [x] Add `/healthz` (liveness) and `/readyz` (checks Postgres, MinIO, and RabbitMQ)
-- [ ] Write a Compose file with Postgres, MinIO, RabbitMQ, and the three services
+- [x] Write a Compose file with Postgres, MinIO, RabbitMQ, and the three services
 - [ ] Create the first migration
 
 ---
 
 ## Stage 2: Datasets and Upload API (13 hrs)
-
+  
 **Concepts to learn first**
 - Presigned URLs and how they keep bytes off the API server
 - Content-addressed storage (SHA-256 as the object key) and why it makes uploads idempotent
