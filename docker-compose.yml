@@ -9,6 +9,8 @@ x-mlpipe: &mlpipe
       condition: service_healthy
     rabbitmq:
       condition: service_healthy
+    migrate:
+      condition: service_completed_successfully
   environment:
     DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
     RABBITMQ_URL: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672/
@@ -90,6 +92,16 @@ services:
   worker:
     <<: *mlpipe
     command: ["worker"]
+
+  migrate:
+    <<: *mlpipe
+    command: ["migrate", "up"]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      disable: true
 
 volumes:
   pgdata:
