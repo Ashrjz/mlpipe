@@ -17,7 +17,7 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: mlpipe <api|relay|worker>")
+		fmt.Fprintln(os.Stderr, "usage: mlpipe <api|relay|worker|migrate>")
 		os.Exit(2)
 	}
 
@@ -29,6 +29,8 @@ func main() {
 		run = relay.Run
 	case "worker":
 		run = worker.Run
+	case "migrate":
+		run = runMigrate(os.Args[2:])
 	default:
 		fmt.Fprintf(os.Stderr, "unknown command %q\n", os.Args[1])
 		os.Exit(2)
