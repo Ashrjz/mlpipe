@@ -33,7 +33,7 @@ Staged development plan for mlpipe. Estimated total: about 103 hours.
 - [x] Add config loading and structured logging with correlation-ID fields
 - [x] Add `/healthz` (liveness) and `/readyz` (checks Postgres, MinIO, and RabbitMQ)
 - [x] Write a Compose file with Postgres, MinIO, RabbitMQ, and the three services
-- [ ] Create the first migration
+- [x] Create the first migration
 
 ---
 
