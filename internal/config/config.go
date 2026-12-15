@@ -22,6 +22,8 @@ type Config struct {
 	MinIOSecretKey string
 	MinIOBucket    string
 	MinIOUseSSL    bool
+	MinIOPublicEndpoint string
+	BootstrapAPIKey     string
 }
 
 // Load reads configuration from environment variables and reports every
@@ -42,6 +44,8 @@ func Load() (Config, error) {
 		MinIOSecretKey: required("MINIO_SECRET_KEY", &errs),
 		MinIOBucket:    getenv("MINIO_BUCKET", "datasets"),
 		MinIOUseSSL:    boolEnv("MINIO_USE_SSL", false, &errs),
+		MinIOPublicEndpoint: getenv("MINIO_PUBLIC_ENDPOINT", getenv("MINIO_ENDPOINT", "")),
+		BootstrapAPIKey:     os.Getenv("API_BOOTSTRAP_KEY"),
 	}
 
 	if err := errors.Join(errs...); err != nil {
@@ -61,6 +65,7 @@ func (c Config) LogValue() slog.Value {
 		slog.String("minio_endpoint", c.MinIOEndpoint),
 		slog.String("minio_bucket", c.MinIOBucket),
 		slog.Bool("minio_use_ssl", c.MinIOUseSSL),
+		slog.String("minio_public_endpoint", c.MinIOPublicEndpoint),
 	)
 }
 

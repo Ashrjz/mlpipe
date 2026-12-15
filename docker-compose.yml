@@ -19,6 +19,8 @@ x-mlpipe: &mlpipe
     MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
     MINIO_BUCKET: ${MINIO_BUCKET:-datasets}
     MINIO_USE_SSL: "false"
+    MINIO_PUBLIC_ENDPOINT: ${MINIO_PUBLIC_ENDPOINT:-localhost:9000}
+    API_BOOTSTRAP_KEY: ${API_BOOTSTRAP_KEY:?set API_BOOTSTRAP_KEY in .env}
     API_ADDR: ":8080"
     ADMIN_ADDR: ":8081"
     LOG_LEVEL: ${LOG_LEVEL:-info}
@@ -53,6 +55,7 @@ services:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
     ports:
+      - "9000:9000"
       - "9001:9001"
     volumes:
       - miniodata:/data
